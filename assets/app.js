@@ -16,7 +16,6 @@ const SHOP = {
 const BADGES = {
   // "Aventus": "Best seller",
   "Dior Homme Intense": "Coming soon",
-  "Babycat": "Coming soon",
 };
 /* "Just in" tag: the day each bottle arrived. The tag shows for JUST_IN_DAYS days, then drops off by itself. */
 const JUST_IN_DAYS = 14;
@@ -25,7 +24,8 @@ const ARRIVED = {
   "Layton Exclusif":"2026-11-13","Alexandria II":"2026-11-13","1 Million Black":"2026-11-13","Angels’ Share":"2026-11-13","Green Irish Tweed":"2026-11-13",
   "Side Effect":"2026-11-13","Guidance":"2026-11-13","Blue Talisman":"2026-11-13","Eros EDP":"2026-11-13","Liquid Brun":"2026-11-13","Vulcan Feu":"2026-11-13",
   "Amber Empire":"2026-11-13","La Nuit de L’Homme":"2026-11-11","Island":"2026-11-14","Il Padrino":"2026-11-17","Cool Water":"2026-11-17",
-  "MYSLF":"2026-11-27","Oajan":"2026-11-27","Herod":"2026-11-27","Absolu Aventus":"2026-11-27","Ombre Nomade":"2026-11-27"
+  "MYSLF":"2026-11-27","Oajan":"2026-11-27","Herod":"2026-11-27","Absolu Aventus":"2026-11-27","Ombre Nomade":"2026-11-27",
+  "Babycat":"2026-12-02"
 };
 /* Shop by occasion — edit which fragrances belong to each */
 const OCCASIONS = {
