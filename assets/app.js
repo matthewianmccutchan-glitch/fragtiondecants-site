@@ -44,7 +44,7 @@ const BUNDLES = [
   { n:"For Her Trio", hk:"Three crowd-pleasing scents she’ll love, gift-ready.", items:["Delina","Baccarat Rouge 540 EDP","Erba Pura"], p:28 }
 ];
 /* Promo banner + free gift. Set on:false to turn it off */
-const PROMO = { on:true, text:"Cyber Weekend: free 2ml with every order of $40+, through Monday", min:40, giftMax:5 };  // giftMax = highest 2ml price a customer can pick as the free gift
+const PROMO = { on:false, text:"Free 2ml with every order of $40+", min:40, giftMax:5 };  // giftMax = highest 2ml price a customer can pick as the free gift
 /* Real customer reviews only. Example: { q:"Smells exactly like the bottle!", who:"Jordan", scent:"Aventus" } */
 const REVIEWS = [];
 /* Homepage rows — edit these lists any time */
