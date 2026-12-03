@@ -695,3 +695,21 @@ body[data-page="build"] main{padding-bottom:120px}
 .sform .hp{position:absolute!important;left:-9999px;width:1px;height:1px;min-height:0;opacity:0;pointer-events:none}
 .sform .fine{font-size:11.5px;color:var(--mute)}
 @media (max-width:420px){.sform .row{flex-direction:column}}
+
+/* ---- quiet polish (see polish() in app.js). Everything under .mo is motion and is never applied for reduced-motion. ---- */
+.pd .notes span.chipped{display:flex;flex-wrap:wrap;gap:6px}
+.pd .notes .nt{font-style:normal;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);line-height:1.35}
+.pd .notes div{align-items:start}
+.pd .notes b{padding-top:6px}
+@keyframes pagein{from{opacity:0}to{opacity:1}}
+.mo #page{animation:pagein .42s ease both}
+.mo .rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.mo .rv.in{opacity:1;transform:none}
+.mo .btn.gold{position:relative;overflow:hidden}
+.mo .btn.gold::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.42) 50%,transparent 62%);transform:translateX(-130%);animation:sheen 6s ease-in-out 1.4s infinite}
+@keyframes sheen{0%,72%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+.mo .pd .acc.uf .bar{clip-path:inset(0 100% 0 0 round 4px);opacity:.4;transition:clip-path .7s cubic-bezier(.2,.7,.2,1),opacity .5s ease}
+.mo .pd .acc.uf.in .bar{clip-path:inset(0 0 0 0 round 4px);opacity:1}
+.mo .pd .notes.uf>div>b{opacity:0;transform:translateX(-6px);transition:opacity .4s ease,transform .4s ease;transition-delay:inherit}
+.mo .pd .notes.uf .nt{opacity:0;transform:translateY(8px) scale(.94);transition:opacity .4s ease,transform .45s cubic-bezier(.2,.8,.2,1),border-color .6s ease}
+.mo .pd .notes.uf.in>div>b,.mo .pd .notes.uf.in .nt{opacity:1;transform:none}

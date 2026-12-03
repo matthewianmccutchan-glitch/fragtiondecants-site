@@ -923,3 +923,28 @@ const itemF=ITEM?CATALOG.find(f=>f.n===ITEM):null;
 ({ home:renderHomeV2, shop:initShop, kits:renderKits, build:renderBuild, compare:renderCompare, clones:renderClones, brands:renderBrandsPage, quiz:renderQuizPage, about:renderAbout, guide:renderGuide, product:()=>itemF?renderProduct(itemF):renderNotFound(), notfound:renderNotFound }[PAGE]||renderNotFound)();
 updateBadge();
 if(paidBack){ try{ history.replaceState(null,"",location.pathname); }catch(e){} openDrawer("paid"); }
+
+/* ---- quiet polish: pages ease in, cards rise as they scroll into view, gold buttons catch the light,
+   and on a scent's page the accords and notes unfold top to base. Opacity/transform/clip only.
+   Skipped entirely for reduced motion, and wrapped so a problem here can never get in the way of shopping. ---- */
+(function polish(){ try{
+  // notes become small chips so each one can arrive on its own (done for everyone; only the motion is optional)
+  const chips=()=>document.querySelectorAll(".pd .notes span:not(.chipped)").forEach(sp=>{ sp.classList.add("chipped"); sp.innerHTML=sp.textContent.split(/,\s*/).filter(Boolean).map(t=>`<i class="nt">${esc(t)}</i>`).join(""); });
+  chips();
+  const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(calm||!("IntersectionObserver" in window)){ new MutationObserver(chips).observe(pageEl,{childList:true,subtree:true}); return; }
+  const root=document.documentElement; root.classList.add("mo");
+  const SEL=".tile,.cat,.bcard,.info-sec,.signup,.callout,.trust>div,.steps>*,.perks>*";
+  let unfolded=false;
+  const io=new IntersectionObserver(es=>{ let k=0; es.forEach(e=>{ if(!e.isIntersecting) return; const el=e.target; io.unobserve(el);
+      if(el.matches(".acc,.notes")){ unfold(el); return; }
+      el.style.transitionDelay=Math.min(k++,6)*55+"ms"; el.classList.add("in"); setTimeout(()=>{ el.style.transitionDelay=""; },900); }); },{threshold:0.06,rootMargin:"0px 0px -5% 0px"});
+  // accords sweep in one after another, then Top, Heart and Base notes arrive in order
+  const unfold=el=>{ if(el.classList.contains("acc")) [...el.children].forEach((b,i)=>b.style.transitionDelay=i*110+"ms");
+    else { let t=el.closest(".pd")&&el.closest(".pd").querySelector(".acc")?520:0; [...el.children].forEach(r=>{ r.style.transitionDelay=t+"ms"; r.querySelectorAll(".nt").forEach((n,i)=>n.style.transitionDelay=t+140+i*85+"ms"); t+=160+r.querySelectorAll(".nt").length*85+180; }); }
+    el.classList.add("in"); unfolded=true; };
+  const scan=()=>{ chips();
+    document.querySelectorAll(SEL).forEach(el=>{ if(el.__rv) return; el.__rv=1; el.classList.add("rv"); io.observe(el); });
+    document.querySelectorAll(".pd .acc,.pd .notes").forEach(el=>{ if(el.__rv) return; el.__rv=1; if(unfolded){ el.classList.add("in","now"); } else { el.classList.add("uf"); io.observe(el); } }); };
+  scan(); let q=false; new MutationObserver(()=>{ if(q) return; q=true; requestAnimationFrame(()=>{ q=false; scan(); }); }).observe(pageEl,{childList:true,subtree:true});
+}catch(err){ document.documentElement.classList.remove("mo"); } })();
